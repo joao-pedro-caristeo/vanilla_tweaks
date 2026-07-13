@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": { "item": "minecraft:echo_shard" },
+    "V": { "item": "minecraft:vine" }
+  },
+  "pattern": [
+    "EV",
+    "VV"
+  ],
+  "result": {
+    "id": "minecraft:sculk_catalyst",
+    "count": 1
+  }
+}

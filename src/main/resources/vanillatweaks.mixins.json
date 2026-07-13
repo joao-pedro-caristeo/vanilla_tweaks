@@ -1,0 +1,48 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.vanillatweaks.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BeaconBlockEntityMixin",
+    "PowderSnowBlockMixin",
+    "PlayerShieldCooldownMixin",
+    "DoorBlockMixin",
+    "TrapDoorBlockMixin",
+    "FenceGateBlockMixin"
+    ,"LivingEntityInventoryTotemMixin"
+    ,"MerchantMenuAccessor"
+    ,"VillagerAccessor"
+    ,"SpawnerBlockEntityMixin"
+    ,"PiglinAiMixin"
+    ,"AnvilMenuMixin"
+    ,"PotionItemMixin"
+    ,"ThrownPotionMixin"
+    ,"AreaEffectCloudMixin"
+    ,"EnchantmentHelperDurabilityMixin"
+    ,"PiglinBarteringMixin"
+    ,"MerchantMenuTrimDiscountMixin"
+    ,"ExperienceOrbAccessor"
+    ,"EnchantmentHelperWeaponDamageMixin"
+    ,"ProjectileWeaponItemInfinityMixin"
+    ,"EnchantmentHelperCompatibilityMixin"
+    ,"EnchantmentHelperValidityMixin"
+    ,"BundleContentsMixin"
+    ,"BaseSpawnerSoundMixin"
+    ,"HorseLeafCollisionMixin"
+    ,"HorsePassengerMixin"
+    ,"EntityHorsePassengerMixin"
+    ,"AnimalArmorEnchantingMixin"
+    ,"GrindstoneMenuMixin"
+    ,"GrindstoneMenuInputSlotsMixin"
+    ,"GrindstoneMenuResultSlotMixin"
+    ,"GrindstoneMenuAccessor"
+  ],
+  "client": [
+    "client.BeaconRendererMixin",
+    "client.GuiDurabilityWarningMixin",
+    "client.MerchantScreenMixin",
+    "client.InventoryTweaksScreenMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

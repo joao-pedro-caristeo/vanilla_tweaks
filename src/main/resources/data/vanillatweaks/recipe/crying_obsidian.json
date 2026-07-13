@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "O": { "item": "minecraft:obsidian" },
+    "H": { "item": "minecraft:heart_of_the_sea" }
+  },
+  "pattern": [
+    "OOO",
+    "OHO",
+    "OOO"
+  ],
+  "result": {
+    "id": "minecraft:crying_obsidian",
+    "count": 8
+  }
+}
