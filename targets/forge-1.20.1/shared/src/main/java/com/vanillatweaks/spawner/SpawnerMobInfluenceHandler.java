@@ -1,0 +1,100 @@
+package com.vanillatweaks.spawner;
+
+import com.mojang.datafixers.util.Either;
+import com.vanillatweaks.VanillaTweaks;
+import com.vanillatweaks.config.ServerConfig;
+
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
+import com.vanillatweaks.legacy.Events.FinalizeSpawnEvent;
+import com.vanillatweaks.legacy.Events.LivingDropsEvent;
+import com.vanillatweaks.legacy.Events.LivingExperienceDropEvent;
+
+/**
+ * Applies the per-mob Spawner Tweak effects (Pointed Dripstone, Emerald Block, Lapis Lazuli
+ * Block, Amethyst Shard) using only public NeoForge mob-spawning and living-entity events; no
+ * Mixin is used here. {@link FinalizeSpawnEvent#getSpawner()} hands back the exact
+ * {@link SpawnerBlockEntity} responsible for a spawner-triggered spawn, so the mob's Spawner
+ * Tweak data can be read directly and does not need a position lookup.
+ */
+public final class SpawnerMobInfluenceHandler {
+
+    public static void onFinalizeSpawn(FinalizeSpawnEvent event) {
+        if (!ServerConfig.SPAWNER_TWEAKS.get()) return;
+        Either<BlockEntity, Entity> spawner = event.getSpawner();
+        if (spawner == null) return;
+        BlockEntity blockEntity = spawner.left().orElse(null);
+        if (!(blockEntity instanceof SpawnerBlockEntity spawnerBlockEntity)) return;
+
+        SpawnerTweakData data = SpawnerTweakAttachments.get(spawnerBlockEntity);
+        if (data.isEmpty()) return;
+
+        LivingEntity entity = event.getEntity();
+
+        double healthReduction = SpawnerTweakEngine.dripstoneHealthReductionPercent(data);
+        if (healthReduction > 0) {
+            var maxHealth = entity.getAttribute(Attributes.MAX_HEALTH);
+            if (maxHealth != null) {
+                double reduced = maxHealth.getBaseValue() * (1.0 - healthReduction);
+                maxHealth.setBaseValue(reduced);
+                entity.setHealth((float) reduced);
+            }
+        }
+
+        SpawnerMobInfluence influence = SpawnerTweakEngine.computeMobInfluence(data);
+        if (!influence.isNone()) {
+            SpawnerTweakAttachments.set(entity,influence);
+            enchantExistingSpawnEquipment(entity, influence);
+        }
+    }
+
+    private static void enchantExistingSpawnEquipment(LivingEntity entity, SpawnerMobInfluence influence) {
+        if (influence.equipmentEnchantBonusPercent() <= 0) return;
+        RandomSource random = entity.getRandom();
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            ItemStack equipped = entity.getItemBySlot(slot);
+            if (equipped.isEmpty() || !equipped.isEnchantable()) continue;
+            var existing = EnchantmentHelper.getEnchantments(equipped);
+            if (!existing.isEmpty() || random.nextDouble() >= influence.equipmentEnchantBonusPercent()) continue;
+            EnchantmentHelper.enchantItem(random, equipped, 15, false);
+        }
+    }
+
+    public static void onLivingDrops(LivingDropsEvent event) {
+        if (!ServerConfig.SPAWNER_TWEAKS.get()) return;
+        SpawnerMobInfluence influence = SpawnerTweakAttachments.get(event.getEntity());
+        if (influence.dropBonusPercent() <= 0) return;
+
+        RandomSource random = event.getEntity().getRandom();
+        for (ItemEntity itemEntity : event.getDrops()) {
+            ItemStack stack = itemEntity.getItem();
+            if (!stack.isEmpty() && stack.getCount() < stack.getMaxStackSize() && random.nextDouble() < influence.dropBonusPercent()) {
+                stack.grow(1);
+            }
+        }
+    }
+
+    public static void onExperienceDrop(LivingExperienceDropEvent event) {
+        if (!ServerConfig.SPAWNER_TWEAKS.get()) return;
+        SpawnerMobInfluence influence = SpawnerTweakAttachments.get(event.getEntity());
+        if (influence.xpBonusPercent() <= 0) return;
+
+        int base = event.getDroppedExperience();
+        double exactBonus = base * influence.xpBonusPercent();
+        int bonus = Mth.floor(exactBonus);
+        if (event.getEntity().getRandom().nextDouble() < exactBonus - bonus) bonus++;
+        event.setDroppedExperience(base + bonus);
+    }
+
+    private SpawnerMobInfluenceHandler() {}
+}

@@ -1,14 +1,26 @@
 # Vanilla Tweaks
 
-**Make vanilla mechanics work better together.** A small NeoForge mod that connects existing equipment, enchantments, effects and blocks without registering new gameplay content.
+**Make vanilla mechanics work better together.** A mod for Forge, Fabric and NeoForge that connects existing equipment, enchantments, effects and blocks without registering new gameplay content.
 
 ## Requirements and installation
 
-- Minecraft Java 1.21.1
-- NeoForge 21.1.235 or compatible 21.1 release
-- Java 21
+The 1.1.0 release supports seven Minecraft Java Edition and mod-loader combinations.
 
-Build with `./gradlew build`, then place the JAR from `build/libs` in the `mods` folder on both client and dedicated server.
+| Minecraft | Loader used for builds | Java | Required companion mod |
+| --- | --- | --- | --- |
+| 1.20.1 | Forge 47.4.32 | 17 | None |
+| 1.20.1 | Fabric Loader 0.20.1 | 17 | Fabric API 0.92.13+1.20.1 |
+| 1.21.1 | NeoForge 21.1.235 | 21 | None |
+| 1.21.1 | Fabric Loader 0.20.1 | 21 | Fabric API 0.116.19+1.21.1 |
+| 26.4 | Forge 67.0.8 | 25 | None |
+| 26.4 | Fabric Loader 0.20.1 | 25 | Fabric API 0.169.4+26.4 |
+| 26.4 | NeoForge 26.4.0.34-beta | 25 | None |
+
+Choose the file for your exact Minecraft version and loader. Install the matching JAR in the `mods` directory on both the client and dedicated server. Fabric editions also require Fabric API. Equipment integrations such as Curios, Accessories and Trinkets are optional and depend on loader/version availability.
+
+The 1.20.1 ports cover mechanics available in that Minecraft version. Maces, Bogged, Trial Chambers, and the Flow and Bolt armor-trim patterns were introduced later, so their associated tweaks are unavailable on 1.20.1. Evolution progression redistributes the missing Trial Chambers milestone weight among the other milestones. The experimental vanilla Bundle is enabled automatically on 1.20.1. All Fabric builds and the Forge 1.20.1 port use persistent `config/vanillatweaks-{startup,server,client}.properties` files. Other Forge and NeoForge releases use loader-native TOML configuration files.
+
+See [Development](#development) to build all seven release JARs locally.
 
 ## Synergies
 
@@ -96,7 +108,34 @@ Datapacks can extend or replace `vanillatweaks:heavy_mining_blocks`, `vanillatwe
 
 ## Development
 
-Run `./gradlew compileJava`, `./gradlew build`, `./gradlew runGameTestServer`, or `./gradlew runClient` with Java 21. Gameplay logic is designed for singleplayer and dedicated-server authority.
+Install JDK 17, JDK 21 and JDK 25. The root project targets NeoForge 1.21.1 and uses its own Gradle wrapper with JDK 21. The six additional targets use the Gradle 9 wrapper in `targets/` with JDK 25, and Gradle selects the Java toolchain required by each Minecraft version.
+
+On macOS or Linux, define `JAVA21_HOME` and `JAVA25_HOME` as the JDK installation directories, then run:
+
+```sh
+./targets/build-all.sh
+```
+
+The script builds each target sequentially and collects the seven release JARs in `dist/`, with a separate file name per Minecraft version and loader. The Forge 1.20.1 release uses the SRG-remapped artifact. Add `--offline` for a build from a fully populated Gradle cache.
+
+To develop or test only the root NeoForge 1.21.1 project, use JDK 21:
+
+```sh
+./gradlew build
+./gradlew runGameTestServer
+./gradlew runClient
+```
+
+For another target, set `JAVA_HOME` to JDK 25 and select its project. The accepted target names are `forge-1.20.1`, `fabric-1.20.1`, `fabric-1.21.1`, `forge-26.4`, `fabric-26.4` and `neoforge-26.4`.
+
+```sh
+./targets/gradlew -p targets -Ptarget=forge-26.4 :forge-26.4:build
+./targets/gradlew -p targets -Ptarget=forge-26.4 :forge-26.4:runClient
+./targets/gradlew -p targets -Ptarget=forge-26.4 :forge-26.4:runServer
+```
+
+Each target produces its JAR in its own `build/libs/` directory. Forge 1.20.1 generates a `-srg.jar` for distribution via the build task. Use the loader's normal remapped/release artifact for player installations. GameTest and client run tasks may vary by Gradle plugin. Gameplay logic is designed for singleplayer and dedicated-server authority.
+
 # Unified Enchantments
 
 Vanilla Tweaks permite combinações late-game autorizadas, modos persistentes de Fortune/Silk Touch e troca automática opcional de ferramentas. Consulte [FEATURES.md](FEATURES.md) para a tabela completa, controles e regras de balanceamento.

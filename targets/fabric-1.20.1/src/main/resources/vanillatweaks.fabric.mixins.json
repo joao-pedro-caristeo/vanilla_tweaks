@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.vanillatweaks.mixin.fabric",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "FabricLivingMixin",
+    "FabricPlayerMixin",
+    "FabricMobMixin",
+    "FabricFarmMixin",
+    "FabricEntityMixin",
+    "FabricSpawnMixin",
+    "FabricXpMixin",
+    "FabricPearlMixin",
+    "FabricSwapMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

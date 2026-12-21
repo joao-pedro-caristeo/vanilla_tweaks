@@ -1,0 +1,66 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '7.0.29'
+    id 'net.minecraftforge.renamer' version '1.1.8'
+}
+version = '1.1.0'
+group = 'com.vanillatweaks'
+base { archivesName = 'vanillatweaks-' + project.name }
+java { toolchain { languageVersion = JavaLanguageVersion.of(17) } }
+sourceSets.main.java.srcDir(rootProject.file('forge-1.20.1/shared/src/main/java'))
+sourceSets.main.resources.srcDir(rootProject.file('forge-1.20.1/shared/src/main/resources'))
+minecraft {
+    runs {
+        register('server') { workingDir = layout.projectDirectory.dir('run-server'); args '--nogui', '--mixin.config', 'vanillatweaks.mixins.json', '--mixin.config', 'vanillatweaks.forge.mixins.json'; systemProperty 'mixin.env.disableRefMap', 'true' }
+        register('client') {
+            workingDir = layout.projectDirectory.dir('run-client')
+            args '--mixin.config', 'vanillatweaks.mixins.json', '--mixin.config', 'vanillatweaks.forge.mixins.json'
+            systemProperty 'mixin.env.disableRefMap', 'true'
+            if (System.getProperty('os.name').toLowerCase(java.util.Locale.ROOT).contains('mac')) jvmArgs '-XstartOnFirstThread'
+        }
+    }
+}
+repositories { minecraft.mavenizer(it); maven fg.forgeMaven; maven fg.minecraftLibsMaven; mavenCentral() }
+dependencies { implementation minecraft.dependency('net.minecraftforge:forge:1.20.1-47.4.32') }
+def srgJar = renamer.classes(tasks.named('jar', Jar)) { archiveClassifier = 'srg' }
+renamer.mappings(minecraft.dependency.toSrg)
+tasks.named('assemble') { dependsOn srgJar }
+tasks.named('jar') { manifest { attributes('MixinConfigs':'vanillatweaks.mixins.json,vanillatweaks.forge.mixins.json') } }
+
+tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xmaxerrs','1000'] }
+
+def mixinInput = layout.buildDirectory.file('mixin/named-to-srg.srg')
+def mixinOutput = layout.buildDirectory.file('mixin/vanillatweaks.srg')
+def mixinRefmap = layout.buildDirectory.file('mixin/vanillatweaks.refmap.json')
+def convertMixin = renamer.convert('mixinMappings', minecraft.dependency.toSrg, 'SRG') { output = mixinInput }
+dependencies {
+    annotationProcessor 'org.spongepowered:mixin:0.8.5'
+    annotationProcessor 'com.google.guava:guava:31.1-jre'
+    annotationProcessor 'com.google.code.gson:gson:2.10.1'
+    for (name in ['asm','asm-tree','asm-analysis','asm-commons','asm-util']) annotationProcessor "org.ow2.asm:${name}:9.10.1"
+}
+tasks.named('compileJava') {
+    dependsOn convertMixin
+    options.compilerArgs += ["-AreobfSrgFile=${mixinInput.get().asFile}", "-AoutSrgFile=${mixinOutput.get().asFile}", "-AoutRefMapFile=${mixinRefmap.get().asFile}", "-AdefaultObfuscationEnv=searge"]
+    outputs.files(mixinOutput,mixinRefmap)
+}
+tasks.named('processResources') {
+    doLast {
+        def f=file("${destinationDir}/vanillatweaks.mixins.json")
+        def cfg=new groovy.json.JsonSlurper().parse(f)
+        cfg.refmap='vanillatweaks.refmap.json'
+        cfg.client.removeAll(['client.GuiDurabilityWarningMixin','client.BeaconRendererMixin'])
+        f.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(cfg))
+    }
+}
+tasks.named('jar') { from(mixinRefmap) }
+def combinedMappings=layout.buildDirectory.file('mixin/combined.srg')
+def combineMappings=tasks.register('combineMixinMappings'){
+    dependsOn tasks.named('compileJava'), convertMixin
+    inputs.files(mixinInput,mixinOutput)
+    outputs.file(combinedMappings)
+    doLast {
+        combinedMappings.get().asFile.text=mixinInput.get().asFile.text+'\n'+mixinOutput.get().asFile.text
+    }
+}
+srgJar.configure { dependsOn combineMappings; map.setFrom(combinedMappings) }

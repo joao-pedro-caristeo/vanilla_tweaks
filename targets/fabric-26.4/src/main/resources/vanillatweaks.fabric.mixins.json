@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.vanillatweaks.mixin.fabric",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "LivingHooks",
+    "EntityHooks",
+    "PlayerHooks",
+    "MobHooks",
+    "ServerLevelHooks",
+    "FarmHooks",
+    "OrbHooks",
+    "AdvancementHooks",
+    "PearlHooks",
+    "SwapHooks",
+    "SpawnerHooks",
+    "BlockDropHooks"
+  ],
+  "client": [
+    "FovHooks",
+    "MouseHooks"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

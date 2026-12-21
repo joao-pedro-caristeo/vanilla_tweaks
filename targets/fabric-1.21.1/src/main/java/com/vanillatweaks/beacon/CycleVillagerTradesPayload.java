@@ -1,0 +1,33 @@
+package com.vanillatweaks.beacon;
+
+import com.vanillatweaks.VanillaTweaks;
+import com.vanillatweaks.config.ServerConfig;
+import com.vanillatweaks.mixin.MerchantMenuAccessor;
+import com.vanillatweaks.mixin.VillagerAccessor;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.inventory.MerchantMenu;
+import net.minecraft.world.item.trading.MerchantOffers;
+import com.vanillatweaks.fabric.IPayloadContext;
+
+public record CycleVillagerTradesPayload() implements CustomPacketPayload {
+    public static final CycleVillagerTradesPayload INSTANCE = new CycleVillagerTradesPayload();
+    public static final Type<CycleVillagerTradesPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(VanillaTweaks.MOD_ID, "cycle_villager_trades"));
+    public static final StreamCodec<RegistryFriendlyByteBuf, CycleVillagerTradesPayload> STREAM_CODEC = StreamCodec.unit(INSTANCE);
+    @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+
+    public static void handle(CycleVillagerTradesPayload payload, IPayloadContext context) {
+        if (!ServerConfig.VILLAGER_TRADE_CYCLING.get() || !(context.player() instanceof ServerPlayer player)
+                || !(player.containerMenu instanceof MerchantMenu menu)) return;
+        var merchant = ((MerchantMenuAccessor) menu).vanillatweaks$getTrader();
+        if (!(merchant instanceof Villager villager) || villager.getVillagerXp() != 0) return;
+        villager.setOffers(new MerchantOffers());
+        ((VillagerAccessor) villager).vanillatweaks$updateTrades();
+        player.sendMerchantOffers(menu.containerId, villager.getOffers(), villager.getVillagerData().getLevel(),
+                villager.getVillagerXp(), villager.showProgressBar(), villager.canRestock());
+    }
+}

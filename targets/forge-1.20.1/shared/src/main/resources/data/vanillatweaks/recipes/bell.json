@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "S": {
+      "item": "minecraft:stone"
+    },
+    "T": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "item": "minecraft:gold_block"
+    },
+    "N": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "pattern": [
+    "STS",
+    "SBS",
+    "SNS"
+  ],
+  "result": {
+    "count": 1,
+    "item": "minecraft:bell"
+  }
+}

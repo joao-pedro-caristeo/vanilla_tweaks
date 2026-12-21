@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "minecraft:glow_berries",
+    "V": "minecraft:vine"
+  },
+  "pattern": [
+    "GV",
+    "VV"
+  ],
+  "result": {
+    "id": "minecraft:spore_blossom",
+    "count": 3
+  }
+}

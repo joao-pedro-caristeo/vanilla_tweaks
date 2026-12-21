@@ -38,3 +38,13 @@ run/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
+
+
+# Additional local game and QA runs
+run-client/
+run-server/
+run-gametest/
+run-game-test/
+run-qa/
+qa-run/
+dist/

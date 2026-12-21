@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "Vanilla Tweaks resources",
+    "min_format": [
+      104,
+      0
+    ],
+    "max_format": [
+      129,
+      0
+    ]
+  }
+}

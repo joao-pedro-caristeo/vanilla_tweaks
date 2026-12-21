@@ -1,0 +1,28 @@
+# Changelog
+
+## 1.1.0
+
+### Compatibility
+
+- Added Forge and Fabric builds for Minecraft 1.20.1 (Java 17).
+- Added a Fabric build for Minecraft 1.21.1 (Java 21), alongside the existing NeoForge build.
+- Added Forge, Fabric and NeoForge builds for Minecraft 26.4 (Java 25).
+- Fabric releases require the Fabric API matching their Minecraft version. Equipment-slot integrations remain optional.
+- All release files target both the client and dedicated server.
+- All Fabric builds and Forge 1.20.1 use persistent properties-based configuration; the other targets use loader-native TOML files.
+
+### Gameplay and technical changes
+
+- Ported vanilla mining and movement synergies, configurable spawner upgrades, armor-trim synergies, unified enchantments, tool mode switching, auto-tool selection, alternative vanilla recipes, mount improvements, world evolution, inventory and Bundle totems, spyglass controls, directional beacons, and trade cycling to the supported loader APIs.
+- Adapted saves, item and block-entity components, networking, recipes, recipe-book unlocks, registries, client rendering, and commands for the target Minecraft versions.
+- Forge 1.20.1 release JARs use SRG-remapped bytecode and a matching Mixin refmap.
+- Added a build script to collect separately named release artifacts for all seven targets.
+
+### Minecraft 1.20.1 differences
+
+- Maces, Bogged, Trial Chambers, and Flow and Bolt trim patterns are unavailable in the underlying Minecraft version. Their specific features are therefore unavailable in these ports.
+- World Evolution redistributes the Trial Chambers contribution proportionally to the remaining milestones.
+- The experimental vanilla Bundle is enabled automatically.
+- The properties files are `config/vanillatweaks-startup.properties`, `config/vanillatweaks-server.properties` and `config/vanillatweaks-client.properties`; settings are loaded at startup.
+
+For installation requirements and build commands, see [README.md](README.md). For the full feature descriptions, see [FEATURES.md](FEATURES.md).
