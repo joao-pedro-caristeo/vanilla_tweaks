@@ -8,7 +8,6 @@ import com.vanillatweaks.evolution.*;
 import com.vanillatweaks.mining.MiningSynergyHandler;
 import com.vanillatweaks.mount.*;
 import com.vanillatweaks.movement.PowderSnowSynergyHandler;
-import com.vanillatweaks.spawner.*;
 import com.vanillatweaks.trim.*;
 import com.vanillatweaks.toolmode.*;
 import com.vanillatweaks.enchantment.ShieldEnchantmentHandler;
@@ -56,8 +55,6 @@ public final class ForgeEvents {
     ShieldEnchantmentHandler.blocked(event);
     if(event.shieldDamage()>0){var living=e.getEntity();living.getUseItem().hurtAndBreak((int)event.shieldDamage(),living,l->l.broadcastBreakEvent(l.getUsedItemHand()));}
  }
- @SubscribeEvent public static void drops(LivingDropsEvent e){SpawnerMobInfluenceHandler.onLivingDrops(new Events.LivingDropsEvent(e.getEntity(),e.getDrops()));}
- @SubscribeEvent public static void xpDrop(LivingExperienceDropEvent e){var event=new Events.LivingExperienceDropEvent(e.getEntity(),e.getDroppedExperience());SpawnerMobInfluenceHandler.onExperienceDrop(event);e.setDroppedExperience(event.getDroppedExperience());}
  @SubscribeEvent public static void effectApplicable(MobEffectEvent.Applicable e){TrimPotionHandler.applicable(new Events.MobEffectEvent.Applicable(e.getEntity(),e.getEffectInstance()));}
  @SubscribeEvent public static void effectAdded(MobEffectEvent.Added e){var event=new Events.MobEffectEvent.Added(e.getEntity(),e.getEffectInstance());TrimEffectHandler.effectAdded(event);EvolutionMilestoneHandler.onRaidVictory(event);}
  @SubscribeEvent public static void equipment(LivingEquipmentChangeEvent e){TrimEffectHandler.equipmentChanged(new Events.LivingEquipmentChangeEvent(e.getEntity()));}
@@ -65,7 +62,6 @@ public final class ForgeEvents {
  @SubscribeEvent public static void swap(LivingSwapItemsEvent.Hands e){var event=new Events.LivingSwapItemsEvent.Hands(e.getEntity());ToolModeHandler.swap(event);if(event.isCanceled())e.setCanceled(true);}
  @SubscribeEvent public static void teleport(EntityTeleportEvent.EnderPearl e){HorseEnderPearlHandler.moveHorseToPearl(new Events.EntityTeleportEvent.EnderPearl(e.getPlayer(),e.getPearlEntity(),e.getTargetX(),e.getTargetY(),e.getTargetZ()));}
  @SubscribeEvent public static void trample(BlockEvent.FarmlandTrampleEvent e){var event=new Events.BlockEvent.FarmlandTrampleEvent(e.getEntity());FeatherFallingFarmlandHandler.onFarmlandTrample(event);if(event.isCanceled())e.setCanceled(true);}
- @SubscribeEvent public static void right(PlayerInteractEvent.RightClickBlock e){var event=new Events.PlayerInteractEvent.RightClickBlock(e.getEntity(),e.getLevel(),e.getPos(),e.getHand());SpawnerTweakInteractionHandler.onRightClickSpawner(event);if(event.isCanceled()){e.setCancellationResult(InteractionResult.SUCCESS);e.setCanceled(true);}}
  @SubscribeEvent public static void left(PlayerInteractEvent.LeftClickBlock e){if(e.getAction()==PlayerInteractEvent.LeftClickBlock.Action.START)AutoToolSwapManager.click(new Events.PlayerInteractEvent.LeftClickBlock(e.getEntity(),e.getPos(),Events.PlayerInteractEvent.LeftClickBlock.Action.START));}
  @SubscribeEvent(priority=EventPriority.LOWEST) public static void block(BlockEvent.BreakEvent e){var event=new Events.BlockEvent.BreakEvent(e.getPlayer(),e.getLevel(),e.getPos(),e.getState());TrimFortuneHandler.beforeBreak(event);TrimOreDetectionHandler.breakOre(event);}
  @SubscribeEvent public static void speed(PlayerEvent.BreakSpeed e){var event=new Events.PlayerEvent.BreakSpeed(e.getEntity(),e.getState(),e.getPosition().orElse(null),e.getNewSpeed());MiningSynergyHandler.onBreakSpeed(event);e.setNewSpeed(event.getNewSpeed());}

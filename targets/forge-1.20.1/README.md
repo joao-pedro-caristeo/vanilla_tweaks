@@ -5,7 +5,7 @@ The Forge and Fabric editions share the sources and converted data packs in
 Fabric Loader 0.20.1 or newer and Fabric API for Minecraft 1.20.1
 (tested against 0.92.13+1.20.1). Curios, Trinkets and Accessories are optional.
 
-The mod uses vanilla NBT for equipment mode, bundles, spawner upgrades and mob influence.
+The mod uses vanilla NBT for equipment mode, bundles, legacy spawner metadata.
 The world-evolution data retains persistent milestones. In Minecraft 1.20.1 there is no
 Mace, Bogged, Trial Chamber, Flow trim, or Bolt trim. Those features are unavailable;
 the Trial Chamber progression weight is redistributed proportionally among the other

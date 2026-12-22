@@ -3,7 +3,7 @@ loaderVersion="[1,)"
 license="MIT"
 [[mods]]
 modId="vanillatweaks"
-version="1.1.0"
+version="1.1.1"
 displayName="The Vanilla Tweaks"
 description='''Configurable vanilla-friendly gameplay tweaks, synergies, progression and quality-of-life improvements.'''
 [[mixins]]

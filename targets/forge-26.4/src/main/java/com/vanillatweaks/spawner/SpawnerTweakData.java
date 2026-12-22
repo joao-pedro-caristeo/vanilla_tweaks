@@ -8,11 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Collections;
 
-/**
- * Immutable record of every Spawner Tweak modifier applied to a single Mob Spawner.
- * Persisted as a NeoForge data attachment on the spawner's BlockEntity, so it saves
- * and loads with the world exactly like any other block entity data.
- */
+/** Legacy spawner upgrade metadata retained for world and item compatibility. */
 public record SpawnerTweakData(Map<Identifier, Integer> applications) {
     public static final SpawnerTweakData EMPTY = new SpawnerTweakData(Map.of());
 

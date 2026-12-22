@@ -3,12 +3,7 @@ package com.vanillatweaks.spawner;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-/**
- * Immutable snapshot of the Spawner Tweak bonuses a single mob was born with, taken once at
- * spawn time from its origin Spawner (Emerald Block, Lapis Lazuli Block, Amethyst Shard).
- * Persisted as a NeoForge data attachment directly on the entity, so it survives chunk
- * unload/reload exactly like any other entity data, and is read again on death/loot/equip.
- */
+/** Legacy mob metadata retained for existing worlds; no gameplay effects are applied. */
 public record SpawnerMobInfluence(double dropBonusPercent, double xpBonusPercent, double equipmentEnchantBonusPercent) {
     public static final SpawnerMobInfluence NONE = new SpawnerMobInfluence(0, 0, 0);
 

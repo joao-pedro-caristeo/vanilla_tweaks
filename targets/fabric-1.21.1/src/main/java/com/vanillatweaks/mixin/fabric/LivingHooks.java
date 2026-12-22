@@ -4,7 +4,6 @@ import com.vanillatweaks.fabric.Events.*;
 import com.vanillatweaks.trim.*;
 import com.vanillatweaks.evolution.*;
 import com.vanillatweaks.mount.*;
-import com.vanillatweaks.spawner.*;
 import com.vanillatweaks.blocks.*;
 import com.vanillatweaks.effects.*;
 import com.vanillatweaks.enchantment.*;
@@ -76,15 +75,5 @@ abstract class LivingHooks {
     private void vanillatweaks$start(InteractionHand hand,CallbackInfo ci){
         var entity=(LivingEntity)(Object)this;
         if(entity.isUsingItem())TamedAnimalHornHandler.onHornStarted(new LivingEntityUseItemEvent.Start(entity,entity.getUseItem()));
-    }
-    @WrapOperation(method="dropExperience",at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/ExperienceOrb;award(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;I)V"))
-    private void vanillatweaks$xp(ServerLevel level,Vec3 pos,int amount,Operation<Void> original){
-        var event=new LivingExperienceDropEvent((LivingEntity)(Object)this,amount);
-        SpawnerMobInfluenceHandler.onExperienceDrop(event);original.call(level,pos,event.getDroppedExperience());
-    }
-    @WrapMethod(method="dropAllDeathLoot")
-    private void vanillatweaks$drops(ServerLevel level,DamageSource source,Operation<Void> original){
-        DropScope.DYING.set((LivingEntity)(Object)this);
-        try{original.call(level,source);}finally{DropScope.DYING.remove();}
     }
 }

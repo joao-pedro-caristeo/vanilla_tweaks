@@ -8,7 +8,6 @@
     "FabricPlayerMixin",
     "FabricMobMixin",
     "FabricFarmMixin",
-    "FabricEntityMixin",
     "FabricSpawnMixin",
     "FabricXpMixin",
     "FabricPearlMixin",

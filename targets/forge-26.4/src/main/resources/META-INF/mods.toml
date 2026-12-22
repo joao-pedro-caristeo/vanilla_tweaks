@@ -3,10 +3,10 @@ loaderVersion="[67,)"
 license="MIT"
 [[mods]]
 modId="vanillatweaks"
-version="1.1.0"
+version="1.1.1"
 displayName="Vanilla Tweaks"
 authors="Caristeo Tecnologia"
-description="Configurable vanilla gameplay improvements, synergies, enchantments, world evolution, mounts and spawners."
+description="Configurable vanilla gameplay improvements, synergies, enchantments, world evolution, mounts and Silk Touch spawner collection."
 [[dependencies.vanillatweaks]]
 modId="forge"
 mandatory=true

@@ -3,7 +3,6 @@ import com.vanillatweaks.legacy.Events;
 import com.vanillatweaks.damage.EnvironmentalDamageHandler;
 import com.vanillatweaks.trim.*;
 import com.vanillatweaks.mount.*;
-import com.vanillatweaks.spawner.*;
 import com.vanillatweaks.evolution.EvolutionMilestoneHandler;
 import com.vanillatweaks.enchantment.ShieldEnchantmentHandler;
 import net.minecraft.world.InteractionHand;
@@ -34,8 +33,6 @@ public abstract class FabricLivingMixin {
  private void vt$use(InteractionHand hand,CallbackInfo ci){LivingEntity e=(LivingEntity)(Object)this;if(e.isUsingItem())TamedAnimalHornHandler.onHornStarted(new Events.LivingEntityUseItemEvent.Start(e,e.getUseItem()));}
  @Inject(method="tick",at=@At("TAIL"))
  private void vt$horse(CallbackInfo ci){var e=new Events.EntityTickEvent.Post((LivingEntity)(Object)this);HorseFrostWalkerHandler.afterHorseTick(e);HorsePassengerHandler.collectNearbyVillager(e);}
- @ModifyArg(method="dropExperience",at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/ExperienceOrb;award(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;I)V"),index=2)
- private int vt$xp(int xp){var e=new Events.LivingExperienceDropEvent((LivingEntity)(Object)this,xp);SpawnerMobInfluenceHandler.onExperienceDrop(e);return e.getDroppedExperience();}
  @Redirect(method="hurt",at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/LivingEntity;hurtCurrentlyUsedShield(F)V"))
  private void vt$shield(LivingEntity living,float amount,DamageSource source,float original){
     var e=new Events.LivingShieldBlockEvent(living,source,true,amount);ShieldEnchantmentHandler.blocked(e);

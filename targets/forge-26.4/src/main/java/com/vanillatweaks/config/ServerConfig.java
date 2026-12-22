@@ -114,54 +114,6 @@ public final class ServerConfig {
     // --- Grindstone Disenchanting --------------------------------------------------------------
     public static final ForgeConfigSpec.BooleanValue GRINDSTONE_DISENCHANTING = flag("grindstoneDisenchantingEnabled");
 
-    // --- Spawner Tweaks -----------------------------------------------------------------------
-    // Every value a Spawner Tweak modifier can ever apply is defined here. Nothing in the
-    // spawner package hardcodes no balance step, floor or ceiling; it all reads from this section.
-    public static final ForgeConfigSpec.BooleanValue SPAWNER_TWEAKS = flag("spawnerTweaksEnabled");
-    /** Hard floor, in ticks, that MinSpawnDelay/MaxSpawnDelay can never go below. */
-    public static final ForgeConfigSpec.IntValue SPAWNER_DELAY_FLOOR_TICKS = intRange("spawnerTweaksDelayFloorTicks", 20, 5, 100);
-    /** Minimum gap, in ticks, MaxSpawnDelay must keep above MinSpawnDelay. */
-    public static final ForgeConfigSpec.IntValue SPAWNER_DELAY_GAP_TICKS = intRange("spawnerTweaksDelayGapTicks", 10, 1, 100);
-    /** Sugar: ticks shaved off MinSpawnDelay per application. Applications stop at the global delay floor. */
-    public static final ForgeConfigSpec.IntValue SPAWNER_SUGAR_STEP_TICKS = intRange("spawnerTweaksSugarStepTicks", 20, 1, 100);
-    /** Clock: ticks shaved off MaxSpawnDelay per application. */
-    public static final ForgeConfigSpec.IntValue SPAWNER_CLOCK_STEP_TICKS = intRange("spawnerTweaksClockStepTicks", 60, 1, 200);
-    /** Fermented Spider Eye: extra mobs spawned per cycle, and the absolute ceiling. */
-    public static final ForgeConfigSpec.IntValue SPAWNER_SPAWN_COUNT_STEP = intRange("spawnerTweaksSpawnCountStep", 1, 1, 4);
-    public static final ForgeConfigSpec.IntValue SPAWNER_SPAWN_COUNT_MAX = intRange("spawnerTweaksSpawnCountMax", 8, 4, 16);
-    /** Ghast Tear: extra nearby-entity headroom per application, and the absolute ceiling. */
-    public static final ForgeConfigSpec.IntValue SPAWNER_NEARBY_LIMIT_STEP = intRange("spawnerTweaksNearbyLimitStep", 2, 1, 8);
-    public static final ForgeConfigSpec.IntValue SPAWNER_NEARBY_LIMIT_MAX = intRange("spawnerTweaksNearbyLimitMax", 20, 6, 64);
-    /** Prismarine Crystals: extra player-activation range (blocks) per application, and the absolute ceiling. */
-    public static final ForgeConfigSpec.IntValue SPAWNER_ACTIVATION_RANGE_STEP = intRange("spawnerTweaksActivationRangeStep", 8, 1, 32);
-    public static final ForgeConfigSpec.IntValue SPAWNER_ACTIVATION_RANGE_MAX = intRange("spawnerTweaksActivationRangeMax", 64, 16, 256);
-    /** Blaze Powder: extra spawn-area radius (blocks) per application, and the absolute ceiling. */
-    public static final ForgeConfigSpec.IntValue SPAWNER_SPAWN_RANGE_STEP = intRange("spawnerTweaksSpawnRangeStep", 1, 1, 4);
-    public static final ForgeConfigSpec.IntValue SPAWNER_SPAWN_RANGE_MAX = intRange("spawnerTweaksSpawnRangeMax", 8, 4, 16);
-    /** Soul Lantern: extra tolerated block-light level per application, and the absolute ceiling (0-15). */
-    public static final ForgeConfigSpec.IntValue SPAWNER_LIGHT_TOLERANCE_STEP = intRange("spawnerTweaksLightToleranceStep", 4, 1, 15);
-    public static final ForgeConfigSpec.IntValue SPAWNER_LIGHT_TOLERANCE_MAX = intRange("spawnerTweaksLightToleranceMax", 15, 0, 15);
-    /** Nether Star: base weight of each vanilla variant unlocked beside the original mob. */
-    public static final ForgeConfigSpec.DoubleValue SPAWNER_VARIANT_BASE_WEIGHT_PERCENT = number("spawnerTweaksVariantBaseWeightPercent", .10, .01, .25);
-    /** Wool (any color): chance to mute the Spawner's own spawn-cycle sound cue, and the absolute ceiling. Never reaches 100%. */
-    public static final ForgeConfigSpec.DoubleValue SPAWNER_WOOL_SOUND_STEP_PERCENT = number("spawnerTweaksWoolSoundStepPercent", .10, .01, .30);
-    public static final ForgeConfigSpec.DoubleValue SPAWNER_WOOL_SOUND_MAX_PERCENT = number("spawnerTweaksWoolSoundMaxPercent", .80, .10, .80);
-    /** Emerald Block: extra chance per drop to duplicate one unit, and the absolute ceiling (kept low to not compete with Looting). */
-    public static final ForgeConfigSpec.DoubleValue SPAWNER_EMERALD_DROP_STEP_PERCENT = number("spawnerTweaksEmeraldDropStepPercent", .02, .01, .05);
-    public static final ForgeConfigSpec.DoubleValue SPAWNER_EMERALD_DROP_MAX_PERCENT = number("spawnerTweaksEmeraldDropMaxPercent", .10, .05, .10);
-    /** Lapis Lazuli Block: extra experience percentage on death, and the absolute ceiling. */
-    public static final ForgeConfigSpec.DoubleValue SPAWNER_LAPIS_XP_STEP_PERCENT = number("spawnerTweaksLapisXpStepPercent", .02, .01, .05);
-    public static final ForgeConfigSpec.DoubleValue SPAWNER_LAPIS_XP_MAX_PERCENT = number("spawnerTweaksLapisXpMaxPercent", .10, .05, .10);
-    /** Amethyst Shard: extra chance to enchant a piece of equipment the mob already spawned with, and the absolute ceiling. Deliberately slight. */
-    public static final ForgeConfigSpec.DoubleValue SPAWNER_AMETHYST_EQUIPMENT_STEP_PERCENT = number("spawnerTweaksAmethystEquipmentStepPercent", .02, .01, .05);
-    public static final ForgeConfigSpec.DoubleValue SPAWNER_AMETHYST_EQUIPMENT_MAX_PERCENT = number("spawnerTweaksAmethystEquipmentMaxPercent", .10, .05, .20);
-    /** Pointed Dripstone: percentage shaved off a spawned mob's starting max health per application, and the absolute ceiling. The mob always spawns at full (reduced) health, never damaged. */
-    public static final ForgeConfigSpec.DoubleValue SPAWNER_DRIPSTONE_HEALTH_STEP_PERCENT = number("spawnerTweaksDripstoneHealthStepPercent", .05, .01, .10);
-    public static final ForgeConfigSpec.DoubleValue SPAWNER_DRIPSTONE_HEALTH_MAX_PERCENT = number("spawnerTweaksDripstoneHealthMaxPercent", .30, .10, .30);
-    /** Dragon's Breath: extra relative weight given to any non-primary SpawnPotentials entry (a "variant" spawn option), and the absolute ceiling. The primary (first) entry always stays the most common. */
-    public static final ForgeConfigSpec.DoubleValue SPAWNER_DRAGON_BREATH_VARIANT_STEP_PERCENT = number("spawnerTweaksDragonBreathVariantStepPercent", .05, .01, .15);
-    public static final ForgeConfigSpec.DoubleValue SPAWNER_DRAGON_BREATH_VARIANT_MAX_PERCENT = number("spawnerTweaksDragonBreathVariantMaxPercent", .40, .10, .45);
-
     // --- World Evolution ---------------------------------------------------------------------
     // Percentages below are stored as fractions: 0.10 means ten percentage points.
     public static final ForgeConfigSpec.BooleanValue WORLD_EVOLUTION = B.comment(

@@ -5,7 +5,6 @@ import com.vanillatweaks.effects.*;
 import com.vanillatweaks.evolution.*;
 import com.vanillatweaks.mount.*;
 import com.vanillatweaks.movement.PowderSnowSynergyHandler;
-import com.vanillatweaks.spawner.*;
 import com.vanillatweaks.trim.*;
 import net.fabricmc.fabric.api.event.lifecycle.v1.*;
 import net.fabricmc.fabric.api.event.player.*;
@@ -30,9 +29,7 @@ public final class FabricEvents {
     });
     ServerEntityEvents.ENTITY_UNLOAD.register((entity,world)->HorseEnderPearlHandler.forgetDiscardedPearl(new Events.EntityLeaveLevelEvent(entity,world)));
     ServerLivingEntityEvents.AFTER_DEATH.register((entity,source)->EvolutionMilestoneHandler.onBossOrGuardianDeath(new Events.LivingDeathEvent(entity)));
-    UseBlockCallback.EVENT.register((player,world,hand,hit)->{
-        var e=new Events.PlayerInteractEvent.RightClickBlock(player,world,hit.getBlockPos(),hand);SpawnerTweakInteractionHandler.onRightClickSpawner(e);return e.isCanceled()?InteractionResult.SUCCESS:InteractionResult.PASS;
-    });
+
     AttackBlockCallback.EVENT.register((player,world,hand,pos,dir)->{
         if(!world.isClientSide)AutoToolSwapManager.click(new Events.PlayerInteractEvent.LeftClickBlock(player,pos,Events.PlayerInteractEvent.LeftClickBlock.Action.START));return InteractionResult.PASS;
     });

@@ -4,7 +4,7 @@
 
 ## Requirements and installation
 
-The 1.1.0 release supports seven Minecraft Java Edition and mod-loader combinations.
+The 1.1.1 release supports seven Minecraft Java Edition and mod-loader combinations.
 
 | Minecraft | Loader used for builds | Java | Required companion mod |
 | --- | --- | --- | --- |
@@ -26,34 +26,9 @@ See [Development](#development) to build all seven release JARs locally.
 
 Beacon/Tinted Glass, advanced Haste mining, heavy-block mining with Strength, potion-based underwater mining, Conduit mining, Slow Falling/Elytra collisions, Jump Boost/Powder Snow, Fire Resistance/Magma, Feather Falling/berry bushes, Frost Walker/Powder Snow and Silk Touch glass mining. See [FEATURES.md](FEATURES.md) for the complete concise list and [PLAN.md](PLAN.md) for technical decisions.
 
-## Spawner Tweaks
+## Spawner collection
 
-A vanilla Mob Spawner already exposes min/max spawn delay, spawn count, nearby-entity limit, player-activation range and spawn range. Spawner Tweaks shapes those same vanilla properties directly on a placed Spawner by right-clicking it with vanilla materials — no GUI, new block or new item.
-
-**Applying a modifier:** right-click a Spawner with one of the materials below. Survival consumes one item after the server accepts the upgrade; Creative does not. Every attribute has its own independent progression. There is no shared capacity and upgrading one property never consumes slots needed by another. A material can be applied repeatedly until its effective property reaches the configured safe floor or ceiling; an extra application at saturation is rejected without consuming the item.
-
-**Checking a Spawner:** Shift + right-click with an empty hand prints every changed effective attribute in the player's language. State is stored on the block entity, saved with the world, restored after chunk reloads and handled exclusively by the server in multiplayer.
-
-Default balance (every step and limit is configurable in `vanillatweaks-server.toml`):
-
-| Vanilla material | Property transferred | Default step and safe limit |
-| --- | --- | --- |
-| Sugar | Minimum spawn delay | -20 ticks; never below 20 ticks |
-| Clock | Maximum spawn delay | -60 ticks; always at least 10 ticks above the minimum |
-| Fermented Spider Eye | Mobs per cycle | +1; maximum 8 |
-| Ghast Tear | Nearby-mob allowance | +2; maximum 20 |
-| Prismarine Crystals | Player activation range | +8 blocks; maximum 64 |
-| Blaze Powder | Spawn radius | +1 block; maximum 8 |
-| Nether Star | Unlocks vanilla entity-type variants | Zombies can also produce Husks and Drowned; Skeletons can also produce Strays and Bogged. Each variant starts at 10% of the original's weight (configurable), while the original always remains most common. A spawned Drowned uses vanilla's natural 6.25% Trident equipment chance and 8.5% base equipment-drop chance, including normal Looting behavior |
-| Wool (any color) | Chance to suppress the spawn-cycle cue | +10%; maximum 80%, never silent |
-| Emerald Block | Chance to add one unit to each existing drop stack | +2%; maximum 10%, deliberately below Looting's role |
-| Lapis Lazuli Block | Experience dropped | +2%; maximum 10%, using fair probabilistic rounding for small XP values |
-| Amethyst Shard | Chance to enchant equipment the mob naturally spawned wearing | +2%; default maximum 10%; never creates equipment or enchants later pickups |
-| Pointed Dripstone | Starting maximum-health reduction | -5%; maximum 30%; the mob always spawns alive and at full reduced health |
-| Soul Lantern | Block-light tolerance | +4; maximum light level 15 |
-| Dragon's Breath | Relative weight of already unlocked non-primary `SpawnPotentials` variants | +5%; maximum 40%; every alternate entry remains less common than the original |
-
-Core fields and light rules are written through vanilla's public spawner NBT and `SpawnData` codecs. Mob health, drops, XP and naturally generated equipment use official NeoForge events. The only Spawner Tweaks mixin is narrowly scoped to the spawn-cycle level event because NeoForge exposes no hook for suppressing that sound cue.
+A Netherite Pickaxe enchanted with Silk Touch can collect a vanilla mob spawner, preserving its stored mob and block-entity data for placement. This feature has its own `silkTouchSpawnersEnabled` configuration switch. Spawner upgrades previously offered by Vanilla Tweaks have been removed for the separate Spawner Mastery project. Existing saved spawners retain their native data and legacy metadata for compatibility.
 
 ## Spyglass Improvements
 

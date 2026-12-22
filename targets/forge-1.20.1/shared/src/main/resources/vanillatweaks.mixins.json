@@ -28,7 +28,6 @@
     "EnchantmentHelperCompatibilityMixin",
     "EnchantmentHelperValidityMixin",
     "BundleContentsMixin",
-    "BaseSpawnerSoundMixin",
     "HorseLeafCollisionMixin",
     "HorsePassengerMixin",
     "EntityHorsePassengerMixin",

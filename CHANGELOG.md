@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1
+
+- Removed spawner upgrades, modifier interactions, status summaries, spawn sound suppression and spawner-specific mob bonuses. These mechanics are intended for Spawner Mastery.
+- Kept Silk Touch spawner collection and placement, with its existing Netherite Pickaxe requirement and independent configuration.
+- Preserved native spawner fields and legacy metadata in existing worlds for compatibility.
+- All other gameplay features retain their existing behavior and configuration.
+
 ## 1.1.0
 
 ### Compatibility

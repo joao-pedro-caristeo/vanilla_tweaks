@@ -4,7 +4,6 @@ import com.vanillatweaks.effects.StrengthAxeSynergyHandler;
 import com.vanillatweaks.evolution.*;
 import com.vanillatweaks.mount.*;
 import com.vanillatweaks.movement.PowderSnowSynergyHandler;
-import com.vanillatweaks.spawner.SpawnerTweakInteractionHandler;
 import com.vanillatweaks.trim.*;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.*;
@@ -58,11 +57,7 @@ public final class FabricLifecycle {
             if(!world.isClientSide())AutoToolSwapManager.click(new Events.PlayerInteractEvent.LeftClickBlock(player,pos,Events.PlayerInteractEvent.LeftClickBlock.Action.START));
             return InteractionResult.PASS;
         });
-        UseBlockCallback.EVENT.register((player,world,hand,hit)->{
-            var event=new Events.PlayerInteractEvent.RightClickBlock(player,world,hit.getBlockPos(),hand);
-            SpawnerTweakInteractionHandler.onRightClickSpawner(event);
-            return event.isCanceled()?InteractionResult.SUCCESS:InteractionResult.PASS;
-        });
+
         PlayerBlockBreakEvents.BEFORE.register((world,player,pos,state,blockEntity)->{
             var event=new Events.BlockEvent.BreakEvent(player,world,pos,state);
             TrimFortuneHandler.beforeBreak(event);TrimOreDetectionHandler.breakOre(event);return !event.isCanceled();

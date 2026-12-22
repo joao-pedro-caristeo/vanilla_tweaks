@@ -25,7 +25,6 @@
 - Silk Touch + Spawner = Drop and restore the spawner with its entity data intact.
 - Down-facing Amethyst Cluster (when enabled) = Redirect the Beacon downward from the cluster center.
 - Anvil (when enabled) = No "Too Expensive!" cost cap and no incompatible-enchantment restriction.
-- Spawner + vanilla item (Spawner Tweaks) = Right-click applies an independently stackable upgrade until that attribute reaches its safe configured limit (Sugar/Clock/Fermented Spider Eye/Ghast Tear/Prismarine Crystals/Blaze Powder/Nether Star/Wool/Emerald Block/Lapis Lazuli Block/Amethyst Shard/Pointed Dripstone/Soul Lantern/Dragon's Breath).
 - New vanilla-friendly crafting recipes = Bell, Crying Obsidian, Spore Blossom, Blaze Powder (from Magma Cream), Powder Snow Bucket (from Snow Block), Sculk Sensor, Sculk Catalyst and Bundle.
 - Bundle + Totem of Undying = Stores totems (16/64 capacity each, up to 4 in an empty Bundle); the Inventory Totem save also finds totems stored inside Bundles (inventory, then Curios if installed).
 - Spyglass + hold C = Quick scope from the inventory or an optional Curios/Accessories/Trinkets slot; mouse wheel adjusts zoom and the crosshair is hidden while scoped.
