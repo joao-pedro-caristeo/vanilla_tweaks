@@ -3,7 +3,7 @@ loaderVersion="[67,)"
 license="MIT"
 [[mods]]
 modId="vanillatweaks"
-version="1.1.1"
+version="1.1.2"
 displayName="Vanilla Tweaks"
 authors="Caristeo Tecnologia"
 description="Configurable vanilla gameplay improvements, synergies, enchantments, world evolution, mounts and Silk Touch spawner collection."

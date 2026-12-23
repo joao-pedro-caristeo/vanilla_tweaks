@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2
+
+- Minecraft 26.4: Link a Goat Horn to an adult harnessed Happy Ghast by sneak-right-clicking, then blow the horn to summon the loaded Ghast safely nearby in the same dimension. The owner can release the link with the same interaction.
+- Minecraft 26.4: Doubled adult Happy Ghast flight and movement speed. Both additions have independent server configuration switches.
+
 ## 1.1.1
 
 - Removed spawner upgrades, modifier interactions, status summaries, spawn sound suppression and spawner-specific mob bonuses. These mechanics are intended for Spawner Mastery.

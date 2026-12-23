@@ -1,5 +1,5 @@
 plugins { id 'java-library'; id 'net.neoforged.moddev' version '2.0.151' }
-version = '1.1.1'
+version = '1.1.2'
 group = 'com.vanillatweaks'
 base { archivesName = 'vanillatweaks-neoforge-26.4' }
 java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
@@ -17,3 +17,6 @@ tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUD
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.compilerArgs += ['-Xmaxerrs','2000'] }
 // Legacy annotation-based GameTests require the 26.4 test-function registry. Runtime sources remain complete.
 sourceSets.main.java.exclude '**/*GameTests.java'
+
+// Happy Ghast features use the same vanilla hooks across the three 26.4 loaders.
+sourceSets.main.java.srcDir(rootProject.file("shared-26.4/src/main/java"))

@@ -4,7 +4,7 @@
 
 ## Requirements and installation
 
-The 1.1.1 release supports seven Minecraft Java Edition and mod-loader combinations.
+The 1.1.2 release supports seven Minecraft Java Edition and mod-loader combinations.
 
 | Minecraft | Loader used for builds | Java | Required companion mod |
 | --- | --- | --- | --- |
@@ -39,13 +39,15 @@ Quick access also searches Spyglasses equipped through Curios, Accessories and T
 ## Mount Improvements
 
 - Playing any Goat Horn outlines every loaded, tamed animal owned by the player within 128 blocks for 5 seconds. Both range and duration are configurable.
+- **Minecraft 26.4:** Sneak-right-click an adult, harnessed Happy Ghast with a Goat Horn to link it to you. Play that horn to teleport your linked Happy Ghast to a safe nearby position, provided it is loaded in your dimension and not carrying passengers or attached to a leash. Sneak-right-click again with the linked horn to release the link. The normal horn sound and cooldown still apply.
+- **Minecraft 26.4:** Adult Happy Ghasts have twice their normal flight and movement speed, both when ridden and flying on their own. The two Happy Ghast features can be toggled separately (`happyGhastHornEnabled`, `happyGhastDoubleSpeedEnabled`).
 - A player-controlled horse can pass horizontally through Leaves. Leaves remain solid below the horse, so jumping onto a treetop still lets the horse stand on it.
 - Frost Walker on the rider's boots freezes water around the horse's hooves using the vanilla Frost Walker effect. Frost Walker on horse armor works the same way.
 - An Ender Pearl thrown while mounted teleports the horse and its passengers with the player. The normal pearl event, damage and destination remain intact.
 - Horses carry up to two passengers. A second player mounts by right-clicking the occupied horse with an empty hand. While a player is controlling a horse with one free seat, touching a Villager picks it up as the second passenger.
 - Leather, Iron, Golden and Diamond Horse Armor can be enchanted at an Enchanting Table or combined with books in an Anvil. Protection, Fire Protection, Blast Protection and Projectile Protection use the existing merged-protection rules; Feather Falling reduces the horse's fall damage and Frost Walker freezes water while ridden.
 
-All mount rules have independent switches in `vanillatweaks-server.toml`. Collision, damage protection and ice creation reuse vanilla mechanics wherever available; Mixins are limited to the missing leaf-collision, passenger-capacity and horse-armor-enchantability hooks.
+All mount rules have independent switches in `vanillatweaks-server.toml`. Collision, damage protection and ice creation reuse vanilla mechanics wherever available; Mixins supply the missing vanilla integration hooks.
 
 ## World Evolution
 

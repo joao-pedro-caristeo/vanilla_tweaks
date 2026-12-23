@@ -102,6 +102,8 @@ public final class ServerConfig {
 
     // --- Mount Improvements -----------------------------------------------------------------
     public static final ForgeConfigSpec.BooleanValue MOUNT_IMPROVEMENTS = flag("mountImprovementsEnabled");
+    public static final ForgeConfigSpec.BooleanValue HAPPY_GHAST_HORN = flag("happyGhastHornEnabled");
+    public static final ForgeConfigSpec.BooleanValue HAPPY_GHAST_SPEED = flag("happyGhastDoubleSpeedEnabled");
     public static final ForgeConfigSpec.BooleanValue TAMED_ANIMAL_HORN_GLOW = flag("tamedAnimalHornGlowEnabled");
     public static final ForgeConfigSpec.IntValue TAMED_ANIMAL_HORN_RANGE = intRange("tamedAnimalHornRangeBlocks", 128, 16, 256);
     public static final ForgeConfigSpec.IntValue TAMED_ANIMAL_HORN_GLOW_TICKS = intRange("tamedAnimalHornGlowTicks", 100, 20, 1200);

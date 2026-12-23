@@ -102,6 +102,8 @@ public final class ServerConfig {
 
     // --- Mount Improvements -----------------------------------------------------------------
     public static final ModConfigSpec.BooleanValue MOUNT_IMPROVEMENTS = flag("mountImprovementsEnabled");
+    public static final ModConfigSpec.BooleanValue HAPPY_GHAST_HORN = flag("happyGhastHornEnabled");
+    public static final ModConfigSpec.BooleanValue HAPPY_GHAST_SPEED = flag("happyGhastDoubleSpeedEnabled");
     public static final ModConfigSpec.BooleanValue TAMED_ANIMAL_HORN_GLOW = flag("tamedAnimalHornGlowEnabled");
     public static final ModConfigSpec.IntValue TAMED_ANIMAL_HORN_RANGE = intRange("tamedAnimalHornRangeBlocks", 128, 16, 256);
     public static final ModConfigSpec.IntValue TAMED_ANIMAL_HORN_GLOW_TICKS = intRange("tamedAnimalHornGlowTicks", 100, 20, 1200);

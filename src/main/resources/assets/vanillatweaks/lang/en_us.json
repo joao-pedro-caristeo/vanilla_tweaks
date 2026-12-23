@@ -70,5 +70,14 @@
   "command.vanillatweaks.evolution.set": "World evolution set to %s%%.",
   "command.vanillatweaks.evolution.reset": "World evolution data reset; recoverable current facts were recalculated.",
   "command.vanillatweaks.evolution.player_only": "This command requires a player.",
-  "command.vanillatweaks.evolution.no_target": "Look directly at a mob within 32 blocks."
+  "command.vanillatweaks.evolution.no_target": "Look directly at a mob within 32 blocks.",
+  "message.vanillatweaks.happy_ghast.needs_harness": "Equip an adult Happy Ghast with a harness first.",
+  "message.vanillatweaks.happy_ghast.owned": "This Happy Ghast or horn belongs to another player.",
+  "message.vanillatweaks.happy_ghast.binding_failed": "Could not link the horn to this Happy Ghast.",
+  "message.vanillatweaks.happy_ghast.bound": "Goat Horn linked to your Happy Ghast.",
+  "message.vanillatweaks.happy_ghast.unbound": "Goat Horn and Happy Ghast unlinked.",
+  "message.vanillatweaks.happy_ghast.unavailable": "Your linked Happy Ghast must be loaded, harnessed and in this dimension.",
+  "message.vanillatweaks.happy_ghast.busy": "Your Happy Ghast is carrying or tethered to something.",
+  "message.vanillatweaks.happy_ghast.no_space": "No safe space nearby for your Happy Ghast.",
+  "message.vanillatweaks.happy_ghast.called": "Your Happy Ghast has arrived!"
 }

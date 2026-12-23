@@ -70,5 +70,14 @@
   "command.vanillatweaks.evolution.set": "Evolução do mundo definida como %s%%.",
   "command.vanillatweaks.evolution.reset": "Dados de evolução apagados; os fatos atuais recuperáveis foram recalculados.",
   "command.vanillatweaks.evolution.player_only": "Este comando precisa ser usado por um jogador.",
-  "command.vanillatweaks.evolution.no_target": "Olhe diretamente para um mob a até 32 blocos."
+  "command.vanillatweaks.evolution.no_target": "Olhe diretamente para um mob a até 32 blocos.",
+  "message.vanillatweaks.happy_ghast.needs_harness": "Equipe um Ghast Feliz adulto com um arreio primeiro.",
+  "message.vanillatweaks.happy_ghast.owned": "Este Ghast Feliz ou chifre pertence a outro jogador.",
+  "message.vanillatweaks.happy_ghast.binding_failed": "Não foi possível vincular o chifre ao Ghast Feliz.",
+  "message.vanillatweaks.happy_ghast.bound": "Chifre de cabra vinculado ao seu Ghast Feliz.",
+  "message.vanillatweaks.happy_ghast.unbound": "Chifre de cabra e Ghast Feliz desvinculados.",
+  "message.vanillatweaks.happy_ghast.unavailable": "Seu Ghast Feliz vinculado precisa estar carregado, com arreio e nesta dimensão.",
+  "message.vanillatweaks.happy_ghast.busy": "Seu Ghast Feliz está transportando algo ou preso a um laço.",
+  "message.vanillatweaks.happy_ghast.no_space": "Não há espaço seguro próximo para seu Ghast Feliz.",
+  "message.vanillatweaks.happy_ghast.called": "Seu Ghast Feliz chegou!"
 }

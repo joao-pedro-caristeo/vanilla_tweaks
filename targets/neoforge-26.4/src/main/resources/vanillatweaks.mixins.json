@@ -29,6 +29,8 @@
     "BundleContentsMixin",
     "HorseLeafCollisionMixin",
     "HorsePassengerMixin",
+    "HappyGhastMixin",
+    "GoatHornHappyGhastMixin",
     "EntityHorsePassengerMixin",
     "AnimalArmorEnchantingMixin",
     "GrindstoneMenuMixin",

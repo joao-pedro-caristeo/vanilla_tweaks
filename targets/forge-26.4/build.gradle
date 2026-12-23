@@ -2,7 +2,7 @@ plugins {
     id 'java'
     id 'net.minecraftforge.gradle' version '7.0.29'
 }
-version = '1.1.1'
+version = '1.1.2'
 group = 'com.vanillatweaks'
 base { archivesName = 'vanillatweaks-forge-26.4' }
 java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
@@ -45,3 +45,6 @@ tasks.named('jar') {
 // Keep legacy test sources available outside the runtime source set.
 sourceSets.main.java.exclude '**/*GameTests.java'
 tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xmaxerrs','500'] }
+
+// Happy Ghast features use the same vanilla hooks across the three 26.4 loaders.
+sourceSets.main.java.srcDir(rootProject.file("shared-26.4/src/main/java"))

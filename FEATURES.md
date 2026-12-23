@@ -29,6 +29,8 @@
 - Bundle + Totem of Undying = Stores totems (16/64 capacity each, up to 4 in an empty Bundle); the Inventory Totem save also finds totems stored inside Bundles (inventory, then Curios if installed).
 - Spyglass + hold C = Quick scope from the inventory or an optional Curios/Accessories/Trinkets slot; mouse wheel adjusts zoom and the crosshair is hidden while scoped.
 - Goat Horn + owned tamed animals within 128 blocks = Glowing for 5 seconds to make them easy to find.
+- Goat Horn + linked, loaded, harnessed Happy Ghast = Teleport it to a safe position near its owner in the same dimension (Minecraft 26.4).
+- Adult Happy Ghast = Double flight and movement speed (Minecraft 26.4).
 - Ridden Horse + Leaves = Pass through leaves laterally while their top face remains solid.
 - Ridden Horse + Frost Walker boots/horse armor = Freeze water at the horse's hooves.
 - Ridden Horse + thrown Ender Pearl = Horse, rider and other passenger travel together.
