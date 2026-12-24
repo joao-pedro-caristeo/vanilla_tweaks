@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[65,)"
+license="MIT"
+[[mods]]
+modId="vanillatweaks"
+version="1.1.2"
+displayName="Vanilla Tweaks"
+authors="Caristeo Tecnologia"
+description="Configurable vanilla gameplay improvements, synergies, enchantments, world evolution, mounts and Silk Touch spawner collection."
+[[dependencies.vanillatweaks]]
+modId="forge"
+mandatory=true
+versionRange="[65.1.10,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.vanillatweaks]]
+modId="minecraft"
+mandatory=true
+versionRange="[26.2]"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,51 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.vanillatweaks.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BeaconBlockEntityMixin",
+    "PowderSnowBlockMixin",
+    "PlayerShieldCooldownMixin",
+    "DoorBlockMixin",
+    "TrapDoorBlockMixin",
+    "FenceGateBlockMixin",
+    "LivingEntityInventoryTotemMixin",
+    "MerchantMenuAccessor",
+    "VillagerAccessor",
+    "SpawnerBlockEntityMixin",
+    "PiglinAiMixin",
+    "AnvilMenuMixin",
+    "PotionItemMixin",
+    "ThrownPotionMixin",
+    "AreaEffectCloudMixin",
+    "EnchantmentHelperDurabilityMixin",
+    "PiglinBarteringMixin",
+    "MerchantMenuTrimDiscountMixin",
+    "EnchantmentHelperWeaponDamageMixin",
+    "ProjectileWeaponItemInfinityMixin",
+    "EnchantmentHelperCompatibilityMixin",
+    "EnchantmentHelperValidityMixin",
+    "BundleContentsMixin",
+    "HorseLeafCollisionMixin",
+    "HorsePassengerMixin",
+    "HappyGhastMixin",
+    "GoatHornHappyGhastMixin",
+    "EntityHorsePassengerMixin",
+    "AnimalArmorEnchantingMixin",
+    "GrindstoneMenuMixin",
+    "GrindstoneMenuInputSlotsMixin",
+    "GrindstoneMenuResultSlotMixin",
+    "GrindstoneMenuAccessor"
+  ],
+  "client": [
+    "client.BeaconRendererMixin",
+    "client.GuiDurabilityWarningMixin",
+    "client.MerchantScreenMixin",
+    "client.InventoryTweaksScreenMixin",
+    "client.SpyglassCrosshairMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

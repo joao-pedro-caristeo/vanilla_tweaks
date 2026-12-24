@@ -1,0 +1,20 @@
+// Each port contains only the Java files that differ from its nearest newer target.
+def upstreamVersions = [
+    '1.21.11': ['26.2', '26.3', '26.4'],
+    '26.2': ['26.3', '26.4'],
+    '26.3': ['26.4']
+]
+def loader = project.name.substring(0, project.name.indexOf('-'))
+def minecraftVersion = project.name.substring(loader.length() + 1)
+def portSources = upstreamVersions[minecraftVersion].collect { upstream ->
+    rootProject.file("${loader}-${upstream}/src/main/java")
+}
+def localSources = file('src/main/java')
+def inheritedJava = tasks.register('syncInheritedJava', Sync) {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from(portSources) {
+        exclude { entry -> new File(localSources, entry.relativePath.pathString).isFile() }
+    }
+    into(layout.buildDirectory.dir('generated/inheritedJava'))
+}
+sourceSets.main.java.srcDir(inheritedJava)

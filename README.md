@@ -4,7 +4,7 @@
 
 ## Requirements and installation
 
-The 1.1.2 release supports seven Minecraft Java Edition and mod-loader combinations.
+Vanilla Tweaks 1.1.2 has 16 build targets for Minecraft Java Edition. Use the published file for your exact Minecraft version and mod loader.
 
 | Minecraft | Loader used for builds | Java | Required companion mod |
 | --- | --- | --- | --- |
@@ -12,15 +12,24 @@ The 1.1.2 release supports seven Minecraft Java Edition and mod-loader combinati
 | 1.20.1 | Fabric Loader 0.20.1 | 17 | Fabric API 0.92.13+1.20.1 |
 | 1.21.1 | NeoForge 21.1.235 | 21 | None |
 | 1.21.1 | Fabric Loader 0.20.1 | 21 | Fabric API 0.116.19+1.21.1 |
+| 1.21.11 | Forge 61.2.6 | 21 | None |
+| 1.21.11 | Fabric Loader 0.20.1 | 21 | Fabric API 0.141.6+1.21.11 |
+| 1.21.11 | NeoForge 21.11.48 | 21 | None |
+| 26.2 | Forge 65.1.10 | 25 | None |
+| 26.2 | Fabric Loader 0.20.1 | 25 | Fabric API 0.161.2+26.2 |
+| 26.2 | NeoForge 26.2.0.95 | 25 | None |
+| 26.3 | Forge 66.1.13 | 25 | None |
+| 26.3 | Fabric Loader 0.20.1 | 25 | Fabric API 0.169.4+26.3 |
+| 26.3 | NeoForge 26.3.0.119 | 25 | None |
 | 26.4 | Forge 67.0.8 | 25 | None |
 | 26.4 | Fabric Loader 0.20.1 | 25 | Fabric API 0.169.4+26.4 |
 | 26.4 | NeoForge 26.4.0.34-beta | 25 | None |
 
-Choose the file for your exact Minecraft version and loader. Install the matching JAR in the `mods` directory on both the client and dedicated server. Fabric editions also require Fabric API. Equipment integrations such as Curios, Accessories and Trinkets are optional and depend on loader/version availability.
+Install the matching JAR in the `mods` directory on both the client and dedicated server. Fabric editions also require Fabric API. Equipment integrations such as Curios, Accessories and Trinkets are optional and depend on loader/version availability.
 
 The 1.20.1 ports cover mechanics available in that Minecraft version. Maces, Bogged, Trial Chambers, and the Flow and Bolt armor-trim patterns were introduced later, so their associated tweaks are unavailable on 1.20.1. Evolution progression redistributes the missing Trial Chambers milestone weight among the other milestones. The experimental vanilla Bundle is enabled automatically on 1.20.1. All Fabric builds and the Forge 1.20.1 port use persistent `config/vanillatweaks-{startup,server,client}.properties` files. Other Forge and NeoForge releases use loader-native TOML configuration files.
 
-See [Development](#development) to build all seven release JARs locally.
+See [Development](#development) to build the available targets locally.
 
 ## Synergies
 
@@ -39,8 +48,8 @@ Quick access also searches Spyglasses equipped through Curios, Accessories and T
 ## Mount Improvements
 
 - Playing any Goat Horn outlines every loaded, tamed animal owned by the player within 128 blocks for 5 seconds. Both range and duration are configurable.
-- **Minecraft 26.4:** Sneak-right-click an adult, harnessed Happy Ghast with a Goat Horn to link it to you. Play that horn to teleport your linked Happy Ghast to a safe nearby position, provided it is loaded in your dimension and not carrying passengers or attached to a leash. Sneak-right-click again with the linked horn to release the link. The normal horn sound and cooldown still apply.
-- **Minecraft 26.4:** Adult Happy Ghasts have twice their normal flight and movement speed, both when ridden and flying on their own. The two Happy Ghast features can be toggled separately (`happyGhastHornEnabled`, `happyGhastDoubleSpeedEnabled`).
+- On supported versions with Happy Ghasts, sneak-right-click an adult, harnessed Happy Ghast with a Goat Horn to link it to you. Play that horn to teleport your linked Happy Ghast to a safe nearby position, provided it is loaded in your dimension and not carrying passengers or attached to a leash. Sneak-right-click again with the linked horn to release the link. The normal horn sound and cooldown still apply.
+- Adult Happy Ghasts have twice their normal flight and movement speed, both when ridden and flying on their own. The two Happy Ghast features can be toggled separately (`happyGhastHornEnabled`, `happyGhastDoubleSpeedEnabled`).
 - A player-controlled horse can pass horizontally through Leaves. Leaves remain solid below the horse, so jumping onto a treetop still lets the horse stand on it.
 - Frost Walker on the rider's boots freezes water around the horse's hooves using the vanilla Frost Walker effect. Frost Walker on horse armor works the same way.
 - An Ender Pearl thrown while mounted teleports the horse and its passengers with the player. The normal pearl event, damage and destination remain intact.
@@ -85,7 +94,7 @@ Datapacks can extend or replace `vanillatweaks:heavy_mining_blocks`, `vanillatwe
 
 ## Development
 
-Install JDK 17, JDK 21 and JDK 25. The root project targets NeoForge 1.21.1 and uses its own Gradle wrapper with JDK 21. The six additional targets use the Gradle 9 wrapper in `targets/` with JDK 25, and Gradle selects the Java toolchain required by each Minecraft version.
+Install JDK 17, JDK 21 and JDK 25. The root project targets NeoForge 1.21.1 and uses its own Gradle wrapper with JDK 21. The additional targets use the Gradle 9 wrapper in `targets/` with JDK 25, and Gradle selects the Java toolchain required by each Minecraft version.
 
 On macOS or Linux, define `JAVA21_HOME` and `JAVA25_HOME` as the JDK installation directories, then run:
 
@@ -93,7 +102,7 @@ On macOS or Linux, define `JAVA21_HOME` and `JAVA25_HOME` as the JDK installatio
 ./targets/build-all.sh
 ```
 
-The script builds each target sequentially and collects the seven release JARs in `dist/`, with a separate file name per Minecraft version and loader. The Forge 1.20.1 release uses the SRG-remapped artifact. Add `--offline` for a build from a fully populated Gradle cache.
+The script builds each target sequentially and collects the JARs in `dist/`, with a separate file name per Minecraft version and loader. The Forge 1.20.1 target uses an SRG-remapped artifact. Add `--offline` for a build from a fully populated Gradle cache.
 
 To develop or test only the root NeoForge 1.21.1 project, use JDK 21:
 
@@ -103,7 +112,7 @@ To develop or test only the root NeoForge 1.21.1 project, use JDK 21:
 ./gradlew runClient
 ```
 
-For another target, set `JAVA_HOME` to JDK 25 and select its project. The accepted target names are `forge-1.20.1`, `fabric-1.20.1`, `fabric-1.21.1`, `forge-26.4`, `fabric-26.4` and `neoforge-26.4`.
+For another target, set `JAVA_HOME` to JDK 25 and select its project. Target names match the directories under `targets/`. The 1.21.11, 26.2 and 26.3 port sources build independently for Fabric, Forge and NeoForge. Each port keeps its version-specific Java overrides alongside its build file and inherits common classes from the nearest newer targets.
 
 ```sh
 ./targets/gradlew -p targets -Ptarget=forge-26.4 :forge-26.4:build

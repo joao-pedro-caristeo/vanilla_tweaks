@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "vanillatweaks",
+  "version": "1.1.2",
+  "name": "The Vanilla Tweaks",
+  "description": "Configurable vanilla gameplay improvements.",
+  "authors": [
+    "the_steel_soul"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.vanillatweaks.VanillaTweaks"
+    ],
+    "client": [
+      "com.vanillatweaks.fabric.FabricClient"
+    ]
+  },
+  "mixins": [
+    "vanillatweaks.mixins.json",
+    "vanillatweaks.fabric.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "accessWidener": "vanillatweaks.accesswidener"
+}

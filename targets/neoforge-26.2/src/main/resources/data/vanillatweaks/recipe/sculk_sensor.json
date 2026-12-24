@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "T": "minecraft:twisting_vines",
+    "S": "minecraft:sculk",
+    "W": "minecraft:warped_stem",
+    "C": "minecraft:crying_obsidian"
+  },
+  "pattern": [
+    "TST",
+    "WSW",
+    "C C"
+  ],
+  "result": {
+    "id": "minecraft:sculk_sensor",
+    "count": 1
+  }
+}

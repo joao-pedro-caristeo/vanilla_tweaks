@@ -23,10 +23,22 @@ targets=(
     forge-1.20.1
     fabric-1.20.1
     fabric-1.21.1
+    forge-1.21.11
+    fabric-1.21.11
+    neoforge-1.21.11
+    forge-26.2
+    fabric-26.2
+    neoforge-26.2
+    forge-26.3
+    fabric-26.3
+    neoforge-26.3
     forge-26.4
     fabric-26.4
     neoforge-26.4
 )
+
+export JAVA_HOME_21="$JAVA21_HOME"
+export JAVA_HOME_25="$JAVA25_HOME"
 
 JAVA_HOME="$JAVA21_HOME" ./gradlew build "$@"
 for target in "${targets[@]}"; do

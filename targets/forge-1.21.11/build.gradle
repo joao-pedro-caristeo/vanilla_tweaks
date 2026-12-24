@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '7.0.29'
+}
+version = '1.1.2'
+group = 'com.vanillatweaks'
+base { archivesName = 'vanillatweaks-forge-1.21.11' }
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+// Forge's classpath mod locator expects META-INF/mods.toml beside compiled
+// @Mod classes when launching an exploded development mod.
+sourceSets.main.output.resourcesDir = tasks.named('compileJava').get().destinationDirectory.get().asFile
+tasks.named('processResources') {
+    dependsOn tasks.named('compileJava')
+}
+minecraft {
+    runs {
+        register('server') {
+            mods { vanillatweaks { source sourceSets.main } }
+            workingDir = layout.projectDirectory.dir('run-server')
+            args '--nogui'
+        }
+        register('client') {
+            mods { vanillatweaks { source sourceSets.main } }
+            workingDir = layout.projectDirectory.dir('run')
+            if (System.getProperty('os.name').toLowerCase().contains('mac')) jvmArgs '-XstartOnFirstThread'
+        }
+    }
+}
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+dependencies {
+    implementation minecraft.dependency('net.minecraftforge:forge:1.21.11-61.2.6')
+}
+tasks.named('processResources') {
+    from('../../src/main/resources') { include 'assets/**', 'data/**'; exclude 'data/vanillatweaks/recipe/**', 'data/vanillatweaks/advancement/**' }
+}
+tasks.named('jar') {
+    manifest.attributes('MixinConfigs': 'vanillatweaks.mixins.json')
+}
+// The old NeoForge annotation-based GameTests need the 26.4 test-function registry.
+// Keep legacy test sources available outside the runtime source set.
+sourceSets.main.java.exclude '**/*GameTests.java'
+tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xmaxerrs','500'] }
+
+// Happy Ghast features use the same vanilla hooks across the three 26.4 loaders.
+sourceSets.main.java.srcDir(rootProject.file("shared-26.4/src/main/java"))
+sourceSets.main.java.srcDir(rootProject.file('shared-1.21.11/src/main/java'))
+def modernHappyGhast = rootProject.file('shared-26.4/src/main/java/com/vanillatweaks/mount/HappyGhastHandler.java')
+sourceSets.main.java.exclude { entry -> entry.file == modernHappyGhast }
+
+apply from: rootProject.file('port-sources.gradle')

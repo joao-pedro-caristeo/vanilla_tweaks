@@ -1,5 +1,11 @@
 # Changelog
 
+## Compatibility ports for 1.1.2
+
+- Added build targets for Minecraft 1.21.11, 26.2 and 26.3 across Fabric, Forge and NeoForge.
+- Carried over Happy Ghast horn linking and speed, Silk Touch spawner collection and the existing gameplay settings.
+- Adapted inventory controls, the spyglass overlay and recipe unlock data to the APIs used by each target.
+
 ## 1.1.2
 
 - Minecraft 26.4: Link a Goat Horn to an adult harnessed Happy Ghast by sneak-right-clicking, then blow the horn to summon the loaded Ghast safely nearby in the same dimension. The owner can release the link with the same interaction.
