@@ -4,7 +4,7 @@
 
 ## Requirements and installation
 
-Vanilla Tweaks 1.1.2 has 16 build targets for Minecraft Java Edition. Use the published file for your exact Minecraft version and mod loader.
+Vanilla Tweaks 1.1.3 has 16 build targets for Minecraft Java Edition. Use the published file for your exact Minecraft version and mod loader.
 
 | Minecraft | Loader used for builds | Java | Required companion mod |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Beacon/Tinted Glass, advanced Haste mining, heavy-block mining with Strength, po
 
 ## Spawner collection
 
-A Netherite Pickaxe enchanted with Silk Touch can collect a vanilla mob spawner, preserving its stored mob and block-entity data for placement. This feature has its own `silkTouchSpawnersEnabled` configuration switch. Spawner upgrades previously offered by Vanilla Tweaks have been removed for the separate Spawner Mastery project. Existing saved spawners retain their native data and legacy metadata for compatibility.
+A Netherite Pickaxe enchanted with Silk Touch can collect a vanilla mob spawner, preserving its stored mob and block-entity data for placement. This feature has its own `silkTouchSpawnersEnabled` configuration switch. Spawner upgrades previously offered by Vanilla Tweaks have been removed for the separate Spawner Tweaks mod. Existing saved spawners retain their native data and legacy metadata for compatibility.
 
 ## Spyglass Improvements
 

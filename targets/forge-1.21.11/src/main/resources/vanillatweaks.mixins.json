@@ -37,6 +37,7 @@
     "GrindstoneMenuMixin",
     "GrindstoneMenuInputSlotsMixin",
     "GrindstoneMenuResultSlotMixin",
+    "GrindstonePickupMixin",
     "GrindstoneMenuAccessor",
     "BlockDropsMixin"
   ],

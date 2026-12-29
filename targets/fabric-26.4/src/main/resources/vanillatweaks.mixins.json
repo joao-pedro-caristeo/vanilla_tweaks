@@ -36,6 +36,7 @@
     "GrindstoneMenuMixin",
     "GrindstoneMenuInputSlotsMixin",
     "GrindstoneMenuResultSlotMixin",
+    "GrindstonePickupMixin",
     "GrindstoneMenuAccessor",
     "ExperienceOrbAccessor"
   ],

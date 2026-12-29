@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.3
+
+- Fixed: the Grindstone no longer lets you take an extracted enchantment without the experience levels it costs. The book now stays in the result slot until you have enough levels. Creative mode is unchanged. Minecraft 1.20.1 already had this check.
+- Added Spanish (es_es) translation.
+- The mod is now explicitly licensed under MIT, with a LICENSE file in the repository.
+- Notes now point to the separate Spawner Tweaks mod for spawner upgrades.
+
 ## Compatibility ports for 1.1.2
 
 - Added build targets for Minecraft 1.21.11, 26.2 and 26.3 across Fabric, Forge and NeoForge.
@@ -13,7 +20,7 @@
 
 ## 1.1.1
 
-- Removed spawner upgrades, modifier interactions, status summaries, spawn sound suppression and spawner-specific mob bonuses. These mechanics are intended for Spawner Mastery.
+- Removed spawner upgrades, modifier interactions, status summaries, spawn sound suppression and spawner-specific mob bonuses. These mechanics are intended for the separate Spawner Tweaks mod.
 - Kept Silk Touch spawner collection and placement, with its existing Netherite Pickaxe requirement and independent configuration.
 - Preserved native spawner fields and legacy metadata in existing worlds for compatibility.
 - All other gameplay features retain their existing behavior and configuration.
