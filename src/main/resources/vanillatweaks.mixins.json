@@ -35,6 +35,7 @@
     ,"GrindstoneMenuMixin"
     ,"GrindstoneMenuInputSlotsMixin"
     ,"GrindstoneMenuResultSlotMixin"
+    ,"GrindstonePickupMixin"
     ,"GrindstoneMenuAccessor"
   ],
   "client": [
